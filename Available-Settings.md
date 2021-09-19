@@ -1,4 +1,4 @@
-# Settings
+# Main Settings
 
 ## stringTagExploitFix
 Fixes StringTag Exploits due to StringTag writeUTF() not respecting readUTF() Limits
