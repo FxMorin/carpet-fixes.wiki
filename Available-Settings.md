@@ -490,14 +490,6 @@ Fixes sticky piston heads not giving a block update when failing to pull slime
 * Categories: `CARPETFIXES`,`BUGFIX`
 * Fixes: [MC-185572](https://bugs.mojang.com/browse/MC-185572)
 
-## pistonPullingUpdateFix
-Fixes sticky piston heads not giving a block update when failing to pull slime
-* Type: `boolean`
-* Default value: `false`
-* Required options: `false`,`true`
-* Categories: `CARPETFIXES`,`BUGFIX`
-* Fixes: [MC-185572](https://bugs.mojang.com/browse/MC-185572)
-
 ## sculkSensorPrecisionLossFix
 Fixes signal strength being inaccurate and skipping odd signal strengths due to precision loss with distance
 * Type: `boolean`
