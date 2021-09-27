@@ -482,6 +482,22 @@ Fixes item frames playing a sound when they are read from nbt
 * Categories: `CARPETFIXES`,`BUGFIX`
 * Fixes: [MC-123450](https://bugs.mojang.com/browse/MC-123450)
 
+## pistonPullingUpdateFix
+Fixes sticky piston heads not giving a block update when failing to pull slime
+* Type: `boolean`
+* Default value: `false`
+* Required options: `false`,`true`
+* Categories: `CARPETFIXES`,`BUGFIX`
+* Fixes: [MC-185572](https://bugs.mojang.com/browse/MC-185572)
+
+## pistonPullingUpdateFix
+Fixes sticky piston heads not giving a block update when failing to pull slime
+* Type: `boolean`
+* Default value: `false`
+* Required options: `false`,`true`
+* Categories: `CARPETFIXES`,`BUGFIX`
+* Fixes: [MC-185572](https://bugs.mojang.com/browse/MC-185572)
+
 ## sculkSensorPrecisionLossFix
 Fixes signal strength being inaccurate and skipping odd signal strengths due to precision loss with distance
 * Type: `boolean`
@@ -507,14 +523,6 @@ Fixes incorrect explosion exposure calculations
 * Categories: `CARPETFIXES`,`BUGFIX`
 * Fixes: [MC-207866](https://bugs.mojang.com/browse/MC-207866)
 * Solution By: *DawNemo*
-
-## pistonPullingUpdateFix
-Fixes sticky piston heads not giving a block update when failing to pull slime
-* Type: `boolean`
-* Default value: `false`
-* Required options: `false`,`true`
-* Categories: `CARPETFIXES`,`BUGFIX`
-* Fixes: [MC-185572](https://bugs.mojang.com/browse/MC-185572)
 
 # Backports
 ## oldTargetBlockPermanentlyPowered
