@@ -16,7 +16,7 @@ Fixes sponges not giving block updates when absorbing water
 ## hopperUpdateFix
 Fixes hoppers not giving block updates when placed while powered  
 invisibleHopperFix is automatically enabled when used  
-(Youtube Video)[https://www.youtube.com/watch?v=QVOONJ1OY44]  
+[Youtube Video](https://www.youtube.com/watch?v=QVOONJ1OY44)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -46,7 +46,7 @@ This bug allows you to teleport to the end at your overworld position, amongst m
 * Categories: `BUGFIX`  
 ## blockUpdateOrderFix
 Fixes issues where block updates are directional. Changes block update order from XYZ to XZY  
-Warning! This changes how block updates are done and could effect some contraptions  
+**Warning!** This changes how block updates are done and could effect some contraptions  
 [MC-161402](https://bugs.mojang.com/browse/MC-161402)  
 * Type: `boolean`  
 * Default value: `false`  
@@ -55,7 +55,7 @@ Warning! This changes how block updates are done and could effect some contrapti
 ## extendedBlockUpdateOrderFix
 Changes block updates that go 2 blocks out, so they have the same block update order  
 Changes extended block update order from YZX to XZY  
-Warning! This changes how some block updates are done and could effect some contraptions  
+**Warning!** This changes how some block updates are done and could effect some contraptions  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -160,7 +160,7 @@ Fixes [MC-98727](https://bugs.mojang.com/browse/MC-98727)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`  
-Limited to: `<1.18.2-alpha.22.3.a`
+* Limited to: `<1.18.2-alpha.22.3.a`
 ## sleepingDelaysFallDamageFix
 Fixes fall damage being delayed by sleeping, fall damage will be removed instead  
 [MC-19830](https://bugs.mojang.com/browse/MC-19830)  
@@ -570,7 +570,7 @@ Fixes falling blocks not behaving as expected when being teleported
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-Limited to: `<1.18.2-alpha.22.3.a`
+* Limited to: `<1.18.2-alpha.22.3.a`
 ## velocitySeparateAxisCancellingFix
 Fixes player velocity on X and Z axis being cancelled separately at low values  
 [MC-241951](https://bugs.mojang.com/browse/MC-241951)  
@@ -769,7 +769,7 @@ Fixes jumping always favors x axis, and having z collision restoring x velocity
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-Limited to: `<1.18.2-pre1`
+* Limited to: `<1.18.2-pre1`
 ## blueWitherSkullNotSavedFix
 Fixes Wither skull projectiles not saving if its charged/blue in there nbt  
 [MC-81656](https://bugs.mojang.com/browse/MC-81656)  
@@ -784,7 +784,7 @@ Fixes BlockPos distance calculations being offset, resulting in them being direc
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `RECOMMENDED`  
-Limited to: `<1.18.2-alpha.22.5.a`
+* Limited to: `<1.18.2-alpha.22.5.a`
 ## tagKeyMemoryLeakFix
 Fixes a memory leak within the new TagKey system  
 [MC-248621](https://bugs.mojang.com/browse/MC-248621)  
