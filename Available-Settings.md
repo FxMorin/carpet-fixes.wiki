@@ -1,26 +1,1093 @@
 # Carpet Fixes Settings
-[19:54:17] [main/ERROR] (Minecraft) Failed to start the minecraft server
-java.lang.RuntimeException: Could not execute entrypoint stage 'server' due to errors, provided by 'carpet-fixes'!
-	at net.fabricmc.loader.impl.entrypoint.EntrypointUtils.lambda$invoke0$0(EntrypointUtils.java:51) ~[fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.loader.impl.util.ExceptionUtil.gatherExceptions(ExceptionUtil.java:33) ~[fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.loader.impl.entrypoint.EntrypointUtils.invoke0(EntrypointUtils.java:49) ~[fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.loader.impl.entrypoint.EntrypointUtils.invoke(EntrypointUtils.java:35) ~[fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.loader.impl.game.minecraft.Hooks.startServer(Hooks.java:63) ~[fabric-loader-0.13.3.jar:?]
-	at net.minecraft.server.Main.main(Main.java:101) [minecraft-project-@-merged-named.jar:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
-	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
-	at java.lang.reflect.Method.invoke(Method.java:568) ~[?:?]
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:416) [fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:77) [fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23) [fabric-loader-0.13.3.jar:?]
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
-Caused by: java.lang.NullPointerException
-	at java.util.Objects.requireNonNull(Objects.java:208) ~[?:?]
-	at java.util.ImmutableCollections$List12.indexOf(ImmutableCollections.java:590) ~[?:?]
-	at java.util.ImmutableCollections$AbstractImmutableList.contains(ImmutableCollections.java:329) ~[?:?]
-	at carpetfixes.settings.CustomSettingsManager.printAllRulesToLog(CustomSettingsManager.java:42) ~[main/:?]
-	at carpetfixes.helpers.CarpetRulePrinter.onInitializeServer(CarpetRulePrinter.java:25) ~[main/:?]
-	at net.fabricmc.loader.impl.entrypoint.EntrypointUtils.invoke0(EntrypointUtils.java:47) ~[fabric-loader-0.13.3.jar:?]
-	... 11 more
+## crystalExplodeOnExplodedFix
+Fixes End Crystals not exploding when damaged from explosions. End Crystal chaining  
+[MC-118429](https://bugs.mojang.com/browse/MC-118429)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## spongeUpdateFix
+Fixes sponges not giving block updates when absorbing water  
+[MC-220636](https://bugs.mojang.com/browse/MC-220636)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## hopperUpdateFix
+Fixes hoppers not giving block updates when placed while powered  
+invisibleHopperFix is automatically enabled when used  
+(Youtube Video)[https://www.youtube.com/watch?v=QVOONJ1OY44]  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## observerUpdateFix
+Fixes observers not giving block updates when retracted and immediately repowered  
+[MC-136566](https://bugs.mojang.com/browse/MC-136566)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## stringTagExploitFix
+Fixes StringTag Exploits due to StringTag writeUTF() not respecting readUTF() Limits causing crashes internally  
+This was the cause of ChunkRegen, and the book dupe. Both patched, although StringTag is still broken  
+[MC-134892](https://bugs.mojang.com/browse/MC-134892)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`, `VANILLA`, `DUPE`  
+## blockCollisionCheckFix
+Fixes incorrect block collision checks for players  
+This bug allows you to teleport to the end at your overworld position, amongst many other problems  
+[MC-123364](https://bugs.mojang.com/browse/MC-123364)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## blockUpdateOrderFix
+Fixes issues where block updates are directional. Changes block update order from XYZ to XZY  
+Warning! This changes how block updates are done and could effect some contraptions  
+[MC-161402](https://bugs.mojang.com/browse/MC-161402)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## extendedBlockUpdateOrderFix
+Changes block updates that go 2 blocks out, so they have the same block update order  
+Changes extended block update order from YZX to XZY  
+Warning! This changes how some block updates are done and could effect some contraptions  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## comparatorUpdateFix
+Fixes the issue where comparators don't always get updated correctly  
+[MC-120986](https://bugs.mojang.com/browse/MC-120986)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## updateSuppressionFix
+Prevents update suppression from working. When the stack is reached, the following updates are moved to the next tick  
+This does not prevent stack overflow exploits, it simple makes sure to update block after  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`, `DUPE`  
+## incorrectBounceLogicFix
+Fixes some entities not bouncing on slime blocks and getting stuck  
+[MC-216985](https://bugs.mojang.com/browse/MC-216985)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## incorrectBubbleColumnLogicFix
+Fixes some entities getting stuck in bubble columns  
+[MC-207866](https://bugs.mojang.com/browse/MC-207866)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## directionalBlockSlowdownFix
+Fixes movement slowdown being calculated based on last block in search. Uses the slowest value instead  
+[MC-202654](https://bugs.mojang.com/browse/MC-202654)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## catsBreakLeadsDuringGiftFix
+Fixes cats sometimes breaking there leads after giving a gift  
+[MC-202607](https://bugs.mojang.com/browse/MC-202607)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## petsBreakLeadsDuringReloadFix
+Fixes Leashed pets teleporting to the player when reloaded, breaking there leads  
+[MC-173303](https://bugs.mojang.com/browse/MC-173303)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## endermanDontUpdateOnPlaceFix
+Fixes enderman not updating the block they place correctly  
+Only applies if you use datapacks or mods. E.x. Enderman placing a wither skull will not spawn a wither  
+[MC-183054](https://bugs.mojang.com/browse/MC-183054)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## endermanUselessMinecartTeleportingFix
+Fixes enderman constantly trying to teleport when in a minecart under daylight  
+[MC-227008](https://bugs.mojang.com/browse/MC-227008)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `VANILLA`  
+## railInvalidUpdateOnPushFix
+Fixes rails updating other rails before checking if they are in a valid location  
+[MC-174864](https://bugs.mojang.com/browse/MC-174864)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## railMissingUpdateOnPushFix
+Fixes rails not updating other rails on being moved, allowing for invalid states  
+Prevents redstone budding from working  
+[MC-123311](https://bugs.mojang.com/browse/MC-123311)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## railMissingUpdateAfterPushFix
+Fixes rails not updating other rails after being moved  
+[MC-96224](https://bugs.mojang.com/browse/MC-96224)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## endVoidRingsFix
+Fixes the void rings in the end, which is a floating point error  
+[MC-159283](https://bugs.mojang.com/browse/MC-159283)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `OPTIMIZATION`  
+## mountingFlyingTooLongFix
+Fixes getting kicked for flying too long when jumping and riding an entity  
+Fixes [MC-98727](https://bugs.mojang.com/browse/MC-98727)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`  
+Limited to: `<1.18.2-alpha.22.3.a`
+## sleepingDelaysFallDamageFix
+Fixes fall damage being delayed by sleeping, fall damage will be removed instead  
+[MC-19830](https://bugs.mojang.com/browse/MC-19830)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## tntCantUseNetherPortalsFix
+Fixes TNT Entity not being able to go through nether portals  
+[MC-8983](https://bugs.mojang.com/browse/MC-8983)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## fallingBlocksCantUseNetherPortalsFix
+Fixes Falling Blocks not being able to go through nether portals  
+[MC-9644](https://bugs.mojang.com/browse/MC-9644)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## spawnChunkEntitiesUnloadingFix
+Fixes Spawn Chunks not ticking entities and block entities if no player online  
+[MC-59134](https://bugs.mojang.com/browse/MC-59134)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `VANILLA`  
+## repairCostItemNotStackingFix
+Fixes Named Blocks not stacking due to useless RepairCost tag  
+[MC-197473](https://bugs.mojang.com/browse/MC-197473)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## drownedEnchantedTridentsFix
+Fixes enchantments not working on tridents if thrown by a drowned  
+[MC-127321](https://bugs.mojang.com/browse/MC-127321)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## playerBlockCollisionUsingCenterFix
+Fixes multiple bugs related to effects happening only when player center in block instead of hitbox  
+[MC-1133](https://bugs.mojang.com/browse/MC-1133)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## witchHutsSpawnIncorrectCatFix
+Fixes incorrect cat types spawning inside swamp huts  
+[MC-147659](https://bugs.mojang.com/browse/MC-147659)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `WONTFIX`, `VANILLA`  
+## hardcodedSeaLevelFix
+Fixes incorrect sea level height being used when datapacks change the sea height  
+[MC-226687](https://bugs.mojang.com/browse/MC-226687)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## fishingOutsideWaterFix
+Fixes being able to fish outside of water  
+[MC-175544](https://bugs.mojang.com/browse/MC-175544)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## xpOrbCollisionFix
+Fixes experience orbs treating flowing lava as a full block  
+[MC-226961](https://bugs.mojang.com/browse/MC-226961)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## conversionFix
+Fixes multiple different mob conversions, not transferring all the correct nbt  
+[MC-88967](https://bugs.mojang.com/browse/MC-88967)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## explosionBreaksItemFrameInWaterFix
+Fixes Explosions being able to destroy item frames in water  
+[MC-3697](https://bugs.mojang.com/browse/MC-3697)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## movingBlocksDestroyPathFix
+Fixes Moving Blocks from destroying path blocks  
+[MC-161026](https://bugs.mojang.com/browse/MC-161026)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## witherGolemSpawningFix
+Fixes Withers and Golems not spawning due to replaceable blocks being in the way  
+[MC-60792](https://bugs.mojang.com/browse/MC-60792)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `INTENDED`, `RECOMMENDED`  
+## illegalBreakingFix
+Fixes Breaking blocks that should not be able to be broken using headless pistons  
+Illegal blocks are any blocks that have a hardness value of -1.0F  
+[MC-188220](https://bugs.mojang.com/browse/MC-188220)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## headlessPistonFix
+Fixes being able to make and use Headless Pistons  
+[MC-27056](https://bugs.mojang.com/browse/MC-27056)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## sleepingResetsThunderFix
+Fixes the thunder timer being reset whenever players sleep  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## incorrectExplosionExposureFix
+Fixes incorrect explosion exposure calculations  
+[MC-232355](https://bugs.mojang.com/browse/MC-232355)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`  
+## duplicateBlockUpdatesFix
+Fixes some redstone components sending duplicated block updates  
+[MC-231071](https://bugs.mojang.com/browse/MC-231071)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`, `RECOMMENDED`, `VANILLA`, `OPTIMIZATION`  
+## trapdoorMissingUpdateFix
+Fixes some blocks not popping off when a trapdoor opens  
+[MC-157300](https://bugs.mojang.com/browse/MC-157300)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## uselessDetectorRailUpdateFix
+Fixes the detector rail giving useless comparator updates on entity collision  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## beeStuckInVoidFix
+Fixes bees getting stuck in the void due to gravity being disabled  
+[MC-167279](https://bugs.mojang.com/browse/MC-167279)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## invulnerableEndCrystalFix
+Fixes being able to make permanent invulnerable end crystals  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## sculkSensorPrecisionLossFix
+Fixes signal strength being inaccurate and skipping odd signal strengths due to precision loss with distance  
+[MC-218222](https://bugs.mojang.com/browse/MC-218222)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## creeperPortalFuseResetsFix
+Fixes creepers resetting there fuse duration when travelling through a nether portal after being ignited by flint & steel  
+[MC-234754](https://bugs.mojang.com/browse/MC-234754)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## soulSpeedIncorrectDamageFix
+Fixes soul speed enchantment from damaging boots when riding a vehicle  
+[MC-200991](https://bugs.mojang.com/browse/MC-200991)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## endCrystalPlacingTooEarlyFix
+Fixes placing end crystals too early not re-summoning the Ender Dragon  
+[MC-215763](https://bugs.mojang.com/browse/MC-215763)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## respawnDragonWithoutAllEndCrystalsFix
+Fixes being able to respawn the ender dragon using only 2 ender crystals instead of the intended 4  
+[MC-102774](https://bugs.mojang.com/browse/MC-102774)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## treeTrunkLogicFix
+Fixes trees considering the bottom block as a trunk and modifying leaves because of it  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## uselessSelfBlockUpdateFix
+Fixes blocks using updateNeighbors() on blocks next to them, making itself get a block update even though it does not accept block updates  
+Some blocks do accept block updates, although we make sure to update them correctly  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`, `OPTIMIZATION`  
+## tntMinecartExplodesTwiceFix
+Fixes Tnt Minecarts being able to explode twice, killing their own drops  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## breakAnythingDoorGoalFix
+Fixes Zombies & Vindicators being able to break any block where a door was  
+[MC-95467](https://bugs.mojang.com/browse/MC-95467)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## blackstoneButtonBreakSpeedFix
+Fixes Blackstone Buttons taking longer then other buttons to break  
+[MC-199752](https://bugs.mojang.com/browse/MC-199752)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## transparentBlocksNegateEnchantingFix
+Fixes Transparent blocks placed between bookshelves and enchanting tables negating bonuses received  
+[MC-2474](https://bugs.mojang.com/browse/MC-2474)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## chestUsablePastWorldBorderFix
+Fixes chests being accessible outside the world border by placing a chest near it  
+We do this by preventing chests from merging with other chests outside of the world border  
+[MC-67844](https://bugs.mojang.com/browse/MC-67844)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## itemFramePlaysSoundOnReadFix
+Fixes item frames playing a sound when they are read from nbt  
+[MC-123450](https://bugs.mojang.com/browse/MC-123450)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `VANILLA`  
+## incorrectNbtChecks
+Fixes commands not allowing all nbt tags to work correctly  
+[MC-112257](https://bugs.mojang.com/browse/MC-112257)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `VANILLA`, `RECOMMENDED`, `CREATIVE`  
+## endPortalRemovesEffectsFix
+Fixes the end portal removing your status effects when going from the overworld to the end  
+[MC-6431](https://bugs.mojang.com/browse/MC-6431)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## inconsistentRedstoneTorchFix
+Fixes burnt-out redstone torches having inconsistent behavior for turning on again  
+[MC-120938](https://bugs.mojang.com/browse/MC-120938)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## foxesDropItemsWithLootOffFix
+Fixes gamerule doMobLoot not effecting foxes from dropping their items  
+[MC-153010](https://bugs.mojang.com/browse/MC-153010)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## instantFluidFlowingFix
+Fixes fluids being able to instantly flow!  
+[MC-215636](https://bugs.mojang.com/browse/MC-215636)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## saferItemTransfers
+Changes the code to use less copy calls, and instead pass references when possible  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `DUPE`  
+## sculkSensorBiasFix
+Fixes the sculk sensor having a directional bias with wool occlusion  
+[MC-207289](https://bugs.mojang.com/browse/MC-207289) & [MC-207635](https://bugs.mojang.com/browse/MC-207635)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## beeNotLeavingHiveFix
+Fixes bees not leaving the hive in the end & nether due to weather conditions  
+[MC-168329](https://bugs.mojang.com/browse/MC-168329)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## hangingEntityTriggersTrapsFix
+Fixes item frames & paintings being able to interact with pressure plates & tripwire hooks, causing them to not de-power  
+[MC-82055](https://bugs.mojang.com/browse/MC-82055)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## boatsTakeFallDamageFix
+Fixes boats breaking and giving fall damage under certain circumstances  
+[MC-119369](https://bugs.mojang.com/browse/MC-119369)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## boatsDontTakeFallDamageFix
+Fixes boats not being destroyed by fall damage  
+[MC-98160](https://bugs.mojang.com/browse/MC-98160)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## buriedTreasureAlwaysCenterFix
+Fixes buried treasure always generating in the center of a chunk  
+[MC-227443](https://bugs.mojang.com/browse/MC-227443)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## reinforcementsOnlySpawnZombiesFix
+Fixes reinforcements only spawning zombies  
+[MC-14800](https://bugs.mojang.com/browse/MC-14800)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## incorrectFallDamageFix
+Fixes incorrect fall distance calculations causing fall distance to build up over time with leads  
+[MC-14167](https://bugs.mojang.com/browse/MC-14167)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## voidKillsLoyaltyTridentsFix
+Fixes the void killing loyalty tridents, even though they should come back to the player  
+[MC-125755](https://bugs.mojang.com/browse/MC-125755)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `INTENDED`  
+## endermanLowerPiercingFix
+Fixes piercing projectiles lowering there piercing when 'hitting' an enderman  
+[MC-145557](https://bugs.mojang.com/browse/MC-145557)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## projectileNotDetectedOnPlaceFix
+Fixes placing a button/pressure plate inside of a projectile not activating it  
+[MC-209284](https://bugs.mojang.com/browse/MC-209284)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## arrowEffectsBypassTotemsFix
+Fixes arrows of harming bypassing Totems of Undying  
+[MC-206307](https://bugs.mojang.com/browse/MC-206307)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## mobsConvertingWithoutBlocksFix
+Fixes mobs continuing to convert even if the block is no longer there  
+[MC-227250](https://bugs.mojang.com/browse/MC-227250)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## mobsIgnoreOwnerOnPickupFix
+Fixes Mobs ignoring 'Owner' when picking up loot  
+[MC-120578](https://bugs.mojang.com/browse/MC-120578)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## redstoneComponentUpdateOrderOnBreakFix
+Fixes redstone torch/repeater/comparator update order when being broken, causing incorrect update order  
+[MC-157644](https://bugs.mojang.com/browse/MC-157644)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## fallingBlockTeleportingFix
+Fixes falling blocks not behaving as expected when being teleported  
+[MC-151488](https://bugs.mojang.com/browse/MC-151488)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+Limited to: `<1.18.2-alpha.22.3.a`
+## velocitySeparateAxisCancellingFix
+Fixes player velocity on X and Z axis being cancelled separately at low values  
+[MC-241951](https://bugs.mojang.com/browse/MC-241951)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## armorStandMissingFunctionalityFix
+Fixes ArmorStands losing functionality due to 'optimizations'  
+The marker tag will still prevent interaction though  
+[MC-244956](https://bugs.mojang.com/browse/MC-244956)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## endermanTeleportWithoutAIFix
+Fixes enderman teleporting when they have the NoAI tag  
+[MC-65668](https://bugs.mojang.com/browse/MC-65668)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `WONTFIX`  
+## redstoneRedirectionMissingUpdateFix
+Fixes redstone redirection missing updates on redirecting  
+[MC-3703](https://bugs.mojang.com/browse/MC-3703)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## pistonsPushWaterloggedBlocksFix
+Fixes being able to push waterlogged blocks while retaining the waterlogged state using a short pulse  
+[MC-130183](https://bugs.mojang.com/browse/MC-130183)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## tileDropsAffectedByFloatingPointFix
+Fixes tile drops at the world border spawning at the wrong location  
+Relates to [MC-4](https://bugs.mojang.com/browse/MC-4)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## entityRandomCrackingFix
+Fixes players being able to crack there player seed  
+This makes it so random is shared between all entities. Which is a good performance boost  
+recommended that you set this on permanently, and restart the server for best results  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `OPTIMIZATION`  
+## worldBorderCollisionRoundingFix
+Fixes world border collision rounding to blocks for entity collisions  
+[MC-88482](https://bugs.mojang.com/browse/MC-88482) & [MC-247422](https://bugs.mojang.com/browse/MC-247422)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `INTENDED`  
+## detectorRailOffsetUpdateFix
+Fixes comparator signal ending prematurely due to offset block updates  
+[MC-247420](https://bugs.mojang.com/browse/MC-247420)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## placeBlocksOutsideWorldBorderFix
+Fixes being able to place blocks outside of the world border  
+[MC-63578](https://bugs.mojang.com/browse/MC-63578) & [MC-223613](https://bugs.mojang.com/browse/MC-223613)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## incorrectPistonWorldBorderCheckFix
+Fixes pistons being able to push blocks outside of the world border  
+[MC-82010](https://bugs.mojang.com/browse/MC-82010)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## explosionsBypassWorldBorderFix
+Fixes explosions being able to destroy blocks outside of the world border  
+[MC-54606](https://bugs.mojang.com/browse/MC-54606)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## playerStepEventFix
+Fixes players sending the STEP event before the HIT_GROUND event  
+[MC-247417](https://bugs.mojang.com/browse/MC-247417)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## projectileMissingOcclusionFix
+Fixes projectiles sending the PROJECTILE_LAND event when landing on a vibration occluding block  
+[MC-208771](https://bugs.mojang.com/browse/MC-208771)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## boatMissingOcclusionFix
+Fixes boats sending the SPLASH event when ridden over a vibration occluding block  
+[MC-208597](https://bugs.mojang.com/browse/MC-208597)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## spawnEggOffsetEventFix
+Fixes spawn eggs having an offset game event when spawning an entity  
+[MC-247643](https://bugs.mojang.com/browse/MC-247643)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## spawnEggMissingOcclusionFix
+Fixes Spawning entities using spawn eggs on vibration occluding blocks not occluding  
+[MC-247645](https://bugs.mojang.com/browse/MC-247645)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## spawnEggMissingEventFix
+Fixes Spawning entities using spawn eggs on entities not creating ENTITY_PLACE game event  
+[MC-214472](https://bugs.mojang.com/browse/MC-214472)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## minecartMissingOcclusionFix
+Fixes minecarts sending the ENTITY_PLACE event when placed on a vibration occluding block  
+[MC-213823](https://bugs.mojang.com/browse/MC-213823)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## villagerDiscountIgnoresOfflinePlayersFix
+Fixes villagers not giving a discount if you log out while they are being cured  
+[MC-247647](https://bugs.mojang.com/browse/MC-247647)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## foxesGoToOriginDuringThunderFix
+Fixes foxes pathfinding to origin (0,0) during a thunderstorm  
+[MC-179916](https://bugs.mojang.com/browse/MC-179916)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## villagerToWitchBedOccupiedFix
+Fixes villagers converting to witches while sleeping, not changing the bed occupancy  
+[MC-167242](https://bugs.mojang.com/browse/MC-167242)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## reloadUpdateOrderFix
+Fixes reload update order for tile entities  
+Fixes instant wires randomly breaking - Effective after chunk reload.  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## armorStandNegateLavaDamageFix
+Fixes armor stands not taking damage in lava  
+[MC-199210](https://bugs.mojang.com/browse/MC-199210)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## tripwireNotDisarmingFix
+Fixes tripwires not being disarmed correctly  
+[MC-129055](https://bugs.mojang.com/browse/MC-129055)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## powderedSnowOpacityFix
+Fixes powder snow letting light pass through it  
+[MC-205044](https://bugs.mojang.com/browse/MC-205044)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `INTENDED`  
+## invisibleHopperFix
+Fixes hoppers being invisible when placed next to a powered block  
+It fixes clients not being able to see the hopper, by redrawing them if powered  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+## velocityNotCancelledFix
+Fixes jumping always favors x axis, and having z collision restoring x velocity  
+[MC-146854](https://bugs.mojang.com/browse/MC-146854) & [MC-156309](https://bugs.mojang.com/browse/MC-156309)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+Limited to: `<1.18.2-pre1`
+## blueWitherSkullNotSavedFix
+Fixes Wither skull projectiles not saving if its charged/blue in there nbt  
+[MC-81656](https://bugs.mojang.com/browse/MC-81656)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `NBT`  
+## incorrectBlockPosDistanceFix
+Fixes BlockPos distance calculations being offset, resulting in them being directional & incorrect  
+[MC-248225](https://bugs.mojang.com/browse/MC-248225)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
+Limited to: `<1.18.2-alpha.22.5.a`
+## tagKeyMemoryLeakFix
+Fixes a memory leak within the new TagKey system  
+[MC-248621](https://bugs.mojang.com/browse/MC-248621)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
+## optimizedPoweredRails
+Makes rails faster by removing most updates on themselves, duplicate updates, and doing rail search internally  
+This kind of prevents update suppression using a normal suppressor. It requires an angled suppressor to work!  
+This probably changes some rail behavior although so far does not seem to do so. Does change amount of block updates tho  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`  
+## optimizedTicketManager
+Initial made for Lithium, although was not exactly vanilla behavior. This is a very small optimization!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`  
+## optimizedRounding
+Changes Math.round to a faster implementation. Although it does not give the exact same results  
+This does not affect many things and will most likely be unnoticeable. It is ~1.28x faster  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`  
+## optimizedHypot
+Changes MathHelper.hypot to a faster implementation. It gives nearly perfectly accurate results  
+Currently only effect chunks blending so will likely be unnoticeable. It is ~1.6x faster  
+recommended that you set this on permanently, and restart the server for best results  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`  
+## optimizedRandom
+Changes many of the main Random() calls to use XoroShiro128++ instead  
+This will break anything related to random, technically still possible to crack*  
+recommended that you set this on permanently, and restart the server for best results  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`  
+## optimizedBiomeAccess
+Optimized the getBiome call to be 25% - 75% faster  
+This is a fully vanilla optimization. This can optimize the client also, go check Blanket-client-tweaks for that  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`, `VANILLA`, `RECOMMENDED`  
+## optimizedRecipeManager
+Optimized the RecipeManager getFirstMatch call to be up to 3x faster  
+This is a fully vanilla optimization. Improves: [Blast]Furnace/Campfire/Smoker/Stonecutter/Crafting/Sheep Color Choosing  
+This was mostly made for the auto crafting table, since the performance boost is much more visible while using that mod  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`, `VANILLA`, `RECOMMENDED`  
+## fallingBlockDuplicationFix
+Fixes falling blocks duping using the end portal  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## railDuplicationFix
+Fixes rails duplicating  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## pistonDupingFix
+Fixes TNT & carpet dupers, and part of rail dupers  
+Attachment block update based dupers will do nothing and redstone component update based dupers can no longer keep their duped block  
+Implementation by Carpet-TIS-Addition - Dupe bad dig good  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## giveCommandDupeFix
+Fixes being able to dupe items using the /give command  
+[MC-120507](https://bugs.mojang.com/browse/MC-120507)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `DUPE`  
+## nbtDataDupeFix
+Fixes /data duping inventories when modifying entity data  
+[MC-112826](https://bugs.mojang.com/browse/MC-112826) & [MC-191011](https://bugs.mojang.com/browse/MC-191011)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`, `DUPE`  
+## beeDupeFix
+Fixes bees duplicating while trying to load a beehive/beenest in unloaded chunks  
+[MC-234471](https://bugs.mojang.com/browse/MC-234471)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`, `DUPE`  
+## breakSwapGeneralItemDupeFix
+Fixes a general item dupe using shulker boxes  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`, `DUPE`  
+## stringDupeFix
+Fixes a string dupe using water & tripwire hooks  
+[MC-59471](https://bugs.mojang.com/browse/MC-59471)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## tripwireHookDupeFix
+Fixes a tripwire hook dupe using doors & trapdoors  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## reIntroduceTargetBlockPermanentlyPowered
+Re-introduces target blocks being permanently powered when moved by pistons  
+Reverts [MC-173244](https://bugs.mojang.com/browse/MC-173244)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceLightningRodPermanentlyPowered
+Re-introduces lightning rods being permanently powered when moved by pistons  
+Reverts [MC-203718](https://bugs.mojang.com/browse/MC-203718)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroducePortalGeneralItemDupe
+Re-introduces general item dupe using dolphins, and some other dimension change dupes  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`, `DUPE`  
+## reIntroduceFlintAndSteelBehavior
+Re-introduces 1.12 flint and steel behavior. Flint and steel can be used for updating observers / buds  
+Reverts [MC-4923](https://bugs.mojang.com/browse/MC-4923) from 18w05a  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceDonkeyRidingDupe
+Re-introduces multiplayer donkey/llama dupe bug based on disconnecting while riding donkey/llama  
+Reverts [MC-181241](https://bugs.mojang.com/browse/MC-181241) from 18w05a  
+This has not been tested in 1.18 and may not work!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`, `EXPERIMENTAL`, `DUPE`  
+## reIntroduceItemShadowing
+Re-introduces item shadowing!  
+[PR0CESS's Video](https://youtu.be/i8_FPyn20ns) & [Fallen_Breath's Video](https://youtu.be/mTeYwq7HaEA)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`, `DUPE`  
+## reIntroduceZeroTickFarms
+Re-introduces zero tick farms  
+Reverts [MC-113809](https://bugs.mojang.com/browse/MC-113809) from 20w12a  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceOnlyAutoSaveSaving
+Re-introduces only saving during autosaves instead of any time  
+Reverts 'saving chunks whenever there is time spare to reduce autosave spikes' from 20w12a  
+This makes your hard drive work overtime, so people with slow drives might suffer from this. This fixes that!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceVeryAggressiveSaving
+Re-introduces very aggressive saving by removing the chunk save cooldown that was added in 22w05a  
+For obvious reasons, this does not work when `reIntroduceOnlyAutoSaveSaving` is enabled  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceFallingBlockEntityPhase
+Re-introduces falling blocks giving block updates during the entity phase changed in 22w03a  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## lightningKillsDropsFix
+Fixes Lightning killing the items that drop from entities it kills  
+[MC-206922](https://bugs.mojang.com/browse/MC-206922)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## doubleRetraction
+Re-adds 1.8 double retraction to pistons  
+Gives pistons the ability to double retract without side effects  
+Fixes [MC-88959](https://bugs.mojang.com/browse/MC-88959)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `EXPERIMENTAL`  
+## repeaterPriorityFix
+Fixes Quick pulses getting lost in repeater setups  
+Probably brings back pre 1.8 behaviour  
+[MC-54711](https://bugs.mojang.com/browse/MC-54711)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## maxChunksSavedPerAutoSave
+Allows you to change the max amount of chunks that can save per autosave  
+If your server has large lag spikes due to chunk saving, you can lower this number.  
+* Type: `int`  
+* Default value: `200`  
+* Required options: `300`, `200`, `100`, `50`  
+* Categories: `ADVANCED`, `OPTIMIZATION`  
+## maxChunksSavedPerTick
+Allows you to change the max amount of chunks that can save per tick for the 1.18 chunk saving system  
+This is for the system which just attempt to save chunks every tick. Max chunks saved per tick  
+* Type: `int`  
+* Default value: `20`  
+* Required options: `100`, `50`, `20`, `10`  
+* Categories: `ADVANCED`, `OPTIMIZATION`  
+## delayBetweenAutoSaves
+Allows you to change the delay between autosaves in ticks  
+Shortening this number will make your server save more often which will also spread the load on the server  
+* Type: `int`  
+* Default value: `6000`  
+* Required options: `12000`, `6000`, `3600`, `1200`  
+* Categories: `ADVANCED`, `OPTIMIZATION`  
+## maxTickLatency
+Allows you to change max tick delay before a task is cancelled  
+Lower value raises the task leniency. Basically lower number means higher chance of success  
+* Type: `int`  
+* Default value: `3`  
+* Required options: `12`, `6`, `3`, `1`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## statusUpdateDelay
+Allows you to change how long the server player list wait before updating  
+delay is in nanoseconds. Default is 5 seconds (5000000000) [1m,10s,5s,1s]  
+* Type: `long`  
+* Default value: `5000000000`  
+* Required options: `60000000000`, `10000000000`, `5000000000`, `1000000000`  
+* Categories: `ADVANCED`  
+## toggleOnlineMode
+Allows you to toggle onlineMode without needing to restart the server  
+* Type: `boolean`  
+* Default value: `true`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## togglePreventProxyConnections
+Allows you to toggle preventing proxy connections without needing to restart the server  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## togglePvpEnabled
+Allows you to toggle pvpEnabled without needing to restart the server  
+* Type: `boolean`  
+* Default value: `true`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`  
+## toggleFlightEnabled
+Allows you to toggle flightEnabled without needing to restart the server  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`  
+## toggleEnforceWhitelist
+Allows you to toggle enforcing the whitelist without needing to restart the server  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`  
+## chunkSaveCooldownDelay
+Allows you to change the chunk save cooldown added in 22w05a  
+Set to 10s by default, this is the delay between chunks aggressively saving  
+If your server has large lag spikes due to chunk saving, you can raise this number.  
+For obvious reasons, this rule is disabled when `reIntroduceVeryAggressiveSaving` is enabled  
+* Type: `long`  
+* Default value: `10000`  
+* Required options: `120000`, `60000`, `10000`, `1000`, `0`  
+* Categories: `ADVANCED`, `OPTIMIZATION`  
+## parityRandomBlockUpdates
+Makes block update order random  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `PARITY`  
+## parityMovableLightBlocks
+Allows pistons to push and pull light blocks  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `PARITY`  
+## parityTerribleComparators
+Comparators no longer output level 15 if the full block its reading from is powered if there is a container behind it  
+Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as Works As Intended  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `PARITY`  
 
