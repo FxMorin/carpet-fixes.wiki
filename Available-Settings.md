@@ -741,6 +741,13 @@ Fixes: [MC-199210](https://bugs.mojang.com/browse/MC-199210)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `RECOMMENDED`  
+## armorStandNegateCactusDamageFix
+Fixes armor stands not being damaged by cactus  
+Fixes: [MC-224420](https://bugs.mojang.com/browse/MC-224420)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `RECOMMENDED`  
 ## tripwireNotDisarmingFix
 Fixes tripwires not being disarmed correctly  
 Fixes: [MC-129055](https://bugs.mojang.com/browse/MC-129055)  
@@ -792,6 +799,40 @@ Fixes: [MC-248621](https://bugs.mojang.com/browse/MC-248621)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
+## nocomExploitFix
+Prevents the NoCom Exploit from being able to crash the server  
+There is a fabric mod that is able to do this in vanilla!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
+## structureManagerCantLoadSnbtFix
+Fixes the structure manager not being able to load snbt versions of nbt files  
+This makes it possible for structure blocks to load snbt files also.  
+Should not be used in survival or for datapacks, since its slower than nbt  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CREATIVE`  
+## stepAndDestroyBlockGoalUsesOriginFix
+Fixes the stepAndDestroyBlockGoal using the origin without first checking if its valid  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## hopperMinecartSlowerAtOriginFix
+Fixes hopper minecarts being 4x slower at [0,0,0]  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## nonSolidBlocksBreakCactusIfPushedFix
+Fixes cactus breaking when moving a non-solid block next to them with a piston  
+Fixes: [MC-160095](https://bugs.mojang.com/browse/MC-160095)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
 ## optimizedPoweredRails
 Makes rails faster by removing most updates on themselves, duplicate updates, and doing rail search internally  
 This kind of prevents update suppression using a normal suppressor. It requires an angled suppressor to work!  
@@ -904,6 +945,18 @@ Fixes a tripwire hook dupe using doors & trapdoors
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `DUPE`  
+## horseDupeFix
+Fixes a donkey/llama/horse dupe that is possible by using a client-side mod  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## nocomFix
+Prevent the nocom exploit from working  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
 ## reIntroduceTargetBlockPermanentlyPowered
 Re-introduces target blocks being permanently powered when moved by pistons  
 Reverts [MC-173244](https://bugs.mojang.com/browse/MC-173244)  
