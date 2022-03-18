@@ -67,13 +67,6 @@ Fixes: [MC-120986](https://bugs.mojang.com/browse/MC-120986)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## updateSuppressionFix
-Prevents update suppression from working. When the stack is reached, the following updates are moved to the next tick  
-This does not prevent stack overflow exploits, it simple makes sure to update block after  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`, `DUPE`  
 ## incorrectBounceLogicFix
 Fixes some entities not bouncing on slime blocks and getting stuck  
 Fixes: [MC-216985](https://bugs.mojang.com/browse/MC-216985)  
@@ -153,14 +146,6 @@ Fixes: [MC-159283](https://bugs.mojang.com/browse/MC-159283)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `OPTIMIZATION`  
-## mountingFlyingTooLongFix
-Fixes getting kicked for flying too long when jumping and riding an entity  
-Fixes [MC-98727](https://bugs.mojang.com/browse/MC-98727)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`  
-* Limited to: `<1.18.2-alpha.22.3.a`
 ## sleepingDelaysFallDamageFix
 Fixes fall damage being delayed by sleeping, fall damage will be removed instead  
 Fixes: [MC-19830](https://bugs.mojang.com/browse/MC-19830)  
@@ -563,14 +548,6 @@ Fixes: [MC-157644](https://bugs.mojang.com/browse/MC-157644)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## fallingBlockTeleportingFix
-Fixes falling blocks not behaving as expected when being teleported  
-Fixes: [MC-151488](https://bugs.mojang.com/browse/MC-151488)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-* Limited to: `<1.18.2-alpha.22.3.a`
 ## velocitySeparateAxisCancellingFix
 Fixes player velocity on X and Z axis being cancelled separately at low values  
 Fixes: [MC-241951](https://bugs.mojang.com/browse/MC-241951)  
@@ -769,14 +746,6 @@ It fixes clients not being able to see the hopper, by redrawing them if powered
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `RECOMMENDED`  
-## velocityNotCancelledFix
-Fixes jumping always favors x axis, and having z collision restoring x velocity  
-Fixes: [MC-146854](https://bugs.mojang.com/browse/MC-146854) & [MC-156309](https://bugs.mojang.com/browse/MC-156309)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-* Limited to: `<1.18.2-pre1`
 ## blueWitherSkullNotSavedFix
 Fixes Wither skull projectiles not saving if its charged/blue in there nbt  
 Fixes: [MC-81656](https://bugs.mojang.com/browse/MC-81656)  
@@ -784,14 +753,6 @@ Fixes: [MC-81656](https://bugs.mojang.com/browse/MC-81656)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `NBT`  
-## incorrectBlockPosDistanceFix
-Fixes BlockPos distance calculations being offset, resulting in them being directional & incorrect  
-Fixes: [MC-248225](https://bugs.mojang.com/browse/MC-248225)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `RECOMMENDED`  
-* Limited to: `<1.18.2-alpha.22.5.a`
 ## tagKeyMemoryLeakFix
 Fixes a memory leak within the new TagKey system  
 Fixes: [MC-248621](https://bugs.mojang.com/browse/MC-248621)  
@@ -957,6 +918,18 @@ Prevent the nocom exploit from working
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
+## mobsSpawnOnMovingPistonsFix
+Fixes mobs being able to spawn on moving pistons  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## geodeLavalogFix
+Fixes an edge case within geodes where it will waterlog a block next to lava, due to missing fluid check  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
 ## reIntroduceTargetBlockPermanentlyPowered
 Re-introduces target blocks being permanently powered when moved by pistons  
 Reverts [MC-173244](https://bugs.mojang.com/browse/MC-173244)  
@@ -1023,6 +996,12 @@ For obvious reasons, this does not work when `reIntroduceOnlyAutoSaveSaving` is 
 * Categories: `REINTRODUCE`  
 ## reIntroduceFallingBlockEntityPhase
 Re-introduces falling blocks giving block updates during the entity phase changed in 22w03a  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceInstantBlockUpdates
+Re-introduces instant block updates which changed in 22w11a  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1120,7 +1099,7 @@ Allows you to change the chunk save cooldown added in 22w05a
 Set to 10s by default, this is the delay between chunks aggressively saving  
 If your server has large lag spikes due to chunk saving, you can raise this number.  
 For obvious reasons, this rule is disabled when `reIntroduceVeryAggressiveSaving` is enabled  
-* Type: `long`  
+* Type: `int`  
 * Default value: `10000`  
 * Required options: `120000`, `60000`, `10000`, `1000`, `0`  
 * Categories: `ADVANCED`, `OPTIMIZATION`  
