@@ -22,8 +22,14 @@ invisibleHopperFix is automatically enabled when used
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `RECOMMENDED`  
 ## observerUpdateFix
-Fixes observers not giving block updates when retracted and immediately repowered  
+Fixes observers not giving shape updates when retracted and immediately repowered  
 Fixes: [MC-136566](https://bugs.mojang.com/browse/MC-136566)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## targetBlockUpdateFix
+Fixes target blocks not giving shape updates when retracted and immediately repowered  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1006,6 +1012,12 @@ Re-introduces instant block updates which changed in 22w11a
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `REINTRODUCE`  
+## reIntroduceReverseRailUpdateOrder
+Re-introduces reverse rail update order which changed in 22w11a. Requires optimizedPoweredRails  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
 ## lightningKillsDropsFix
 Fixes Lightning killing the items that drop from entities it kills  
 Fixes: [MC-206922](https://bugs.mojang.com/browse/MC-206922)  
@@ -1029,6 +1041,13 @@ Fixes: [MC-54711](https://bugs.mojang.com/browse/MC-54711)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
+## debugStackDepth
+Placing a sculk shrieker on a barrier block will make it output the current stack depth on shape updates  
+Checking a stack depth can be expensive, do not abuse!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `DEBUG`  
 ## maxChunksSavedPerAutoSave
 Allows you to change the max amount of chunks that can save per autosave  
 If your server has large lag spikes due to chunk saving, you can lower this number.  
