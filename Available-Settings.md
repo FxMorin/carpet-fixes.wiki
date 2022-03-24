@@ -703,6 +703,7 @@ Fixes: [MC-179916](https://bugs.mojang.com/browse/MC-179916)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
+* Limited to: `<1.19-alpha.22.12.a`
 ## villagerToWitchBedOccupiedFix
 Fixes villagers converting to witches while sleeping, not changing the bed occupancy  
 Fixes: [MC-167242](https://bugs.mojang.com/browse/MC-167242)  
@@ -766,6 +767,7 @@ Fixes: [MC-248621](https://bugs.mojang.com/browse/MC-248621)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
+* Limited to: `<1.19-alpha.22.12.a`
 ## nocomExploitFix
 Prevents the NoCom Exploit from being able to crash the server  
 There is a fabric mod that is able to do this in vanilla!  
@@ -796,6 +798,62 @@ Fixes hopper minecarts being 4x slower at [0,0,0]
 ## nonSolidBlocksBreakCactusIfPushedFix
 Fixes cactus breaking when moving a non-solid block next to them with a piston  
 Fixes: [MC-160095](https://bugs.mojang.com/browse/MC-160095)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## mobsSpawnOnMovingPistonsFix
+Fixes mobs being able to spawn on moving pistons  
+Requires a server-restart to change!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## geodeLavalogFix
+Fixes an edge case within geodes where it will waterlog a block next to lava, due to missing fluid check  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## frictionlessEntitiesFix
+Fixes frictionless goats & frogs, currently requires to be modified per mob  
+Fixes: [MC-228273](https://bugs.mojang.com/browse/MC-228273)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## mobsTargetDeadEntitiesFix
+Fixes mobs that fight as a group targeting dead entities, leading to many bugs  
+Fixes: [MC-183990](https://bugs.mojang.com/browse/MC-183990)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## noAIStriderGetsColdFix
+Fixes striders with noAi still getting cold  
+Fixes: [MC-176081](https://bugs.mojang.com/browse/MC-176081)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+* Limited to: `<1.19-alpha.22.12.a`
+## oresDontDropXpWhenBlownUpFix
+Fixes ore blocks not dropping experience when blown up - sculk use the same block as ores  
+Fixes: [MC-176840](https://bugs.mojang.com/browse/MC-176840) & [MC-249190](https://bugs.mojang.com/browse/MC-249190)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## entityGrowingUpCollisionClippingFix
+Fixes Entities growing up still clipping through walls if they have a collision above them  
+Suggested fix by __MethodZz__ from: https://www.youtube.com/watch?v=Tg5eQk6P-NQ  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## slowedEntityGoalsFix
+Fixes an optimization in 1.18 changing the behaviour of many goals even though mojang said it would change nothing  
+This bug results in many goals being slower, or happening less often. It also seems to cause other goals to be faster!  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -852,6 +910,15 @@ This was mostly made for the auto crafting table, since the performance boost is
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `OPTIMIZATION`, `VANILLA`, `RECOMMENDED`  
+## optimizedFurnaces
+Optimized the Furnace code drastically. Improving expensive checks, and expensive recipe lookups  
+This is a fully vanilla optimization. Improves: Furnace, Blast Furnace, Smoker, & any furnace extension  
+This is incredibly visible in modded scenarios  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`, `VANILLA`, `RECOMMENDED`  
+* Limited to: `<1.19-alpha.22.12.a`
 ## fallingBlockDuplicationFix
 Fixes falling blocks duping using the end portal  
 * Type: `boolean`  
@@ -918,24 +985,6 @@ Fixes a donkey/llama/horse dupe that is possible by using a client-side mod
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `DUPE`  
-## nocomFix
-Prevent the nocom exploit from working  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
-## mobsSpawnOnMovingPistonsFix
-Fixes mobs being able to spawn on moving pistons  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## geodeLavalogFix
-Fixes an edge case within geodes where it will waterlog a block next to lava, due to missing fluid check  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## reIntroduceTargetBlockPermanentlyPowered
 Re-introduces target blocks being permanently powered when moved by pistons  
 Reverts [MC-173244](https://bugs.mojang.com/browse/MC-173244)  
@@ -1013,7 +1062,14 @@ Re-introduces instant block updates which changed in 22w11a
 * Required options: `true`, `false`  
 * Categories: `REINTRODUCE`  
 ## reIntroduceReverseRailUpdateOrder
-Re-introduces reverse rail update order which changed in 22w11a. Requires optimizedPoweredRails  
+Re-introduces reverse rail update order which only existed in 22w11a. Requires optimizedPoweredRails  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroduceProperGoalTimings
+Re-introduces or better said, reverts an optimization made in 21w39a that broken many entity goaltimings. The optimization made many tasks slower, and others faster. It was not done correctly!  
+Technically this was an optimization so enabling this rule will most likely come at a performance cost!  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1042,7 +1098,7 @@ Fixes: [MC-54711](https://bugs.mojang.com/browse/MC-54711)
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
 ## debugStackDepth
-Placing a sculk shrieker on a barrier block will make it output the current stack depth on shape updates  
+Placing turtle eggs on a barrier block will make it output the current stack depth on shape updates  
 Checking a stack depth can be expensive, do not abuse!  
 * Type: `boolean`  
 * Default value: `false`  
