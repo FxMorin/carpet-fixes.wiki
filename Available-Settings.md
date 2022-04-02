@@ -858,6 +858,41 @@ This bug results in many goals being slower, or happening less often. It also se
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
+## pistonUpdateOrderIsLocationalFix
+Fixes pistons pulling/pushing blocks using a hashmap causing order to be locational  
+Fixes: [MC-233420](https://bugs.mojang.com/browse/MC-233420)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## missingObserverUpdatesFix
+Fixes some events / actions not triggering observers  
+Fixes: [MC-107664](https://bugs.mojang.com/browse/MC-107664)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## eatCakeFromAllSidesFix
+Fixes cakes being eaten from all sides  
+Fixes: [MC-249685](https://bugs.mojang.com/browse/MC-249685)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## merchantTradePacketExceptionFix
+Fixes an ArrayIndexOutOfBoundsException error within the merchant trade packet  
+Fixes: [MC-200000](https://bugs.mojang.com/browse/MC-200000)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## wrongPressurePlateHitboxFix
+Fixes the pressure plate hitbox not matching the model  
+Fixes: [MC-248753](https://bugs.mojang.com/browse/MC-248753)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
 ## optimizedPoweredRails
 Makes rails faster by removing most updates on themselves, duplicate updates, and doing rail search internally  
 This kind of prevents update suppression using a normal suppressor. It requires an angled suppressor to work!  
@@ -919,6 +954,12 @@ This is incredibly visible in modded scenarios
 * Required options: `true`, `false`  
 * Categories: `OPTIMIZATION`, `VANILLA`, `RECOMMENDED`  
 * Limited to: `<1.19-alpha.22.12.a`
+## optimizedNeighborUpdater
+A memory efficient implementation of the new NeighborUpdater  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `OPTIMIZATION`, `VANILLA`, `EXPERIMENTAL`  
 ## fallingBlockDuplicationFix
 Fixes falling blocks duping using the end portal  
 * Type: `boolean`  
@@ -1021,7 +1062,7 @@ This has not been tested in 1.18 and may not work!
 * Required options: `true`, `false`  
 * Categories: `REINTRODUCE`, `EXPERIMENTAL`, `DUPE`  
 ## reIntroduceItemShadowing
-Re-introduces item shadowing!  
+Re-introduces item shadowing! - Requires the rule `reIntroduceInstantBlockUpdates` since 22w11a  
 [PR0CESS's Video](https://youtu.be/i8_FPyn20ns) & [Fallen_Breath's Video](https://youtu.be/mTeYwq7HaEA)  
 * Type: `boolean`  
 * Default value: `false`  
@@ -1068,8 +1109,14 @@ Re-introduces reverse rail update order which only existed in 22w11a. Requires o
 * Required options: `true`, `false`  
 * Categories: `REINTRODUCE`  
 ## reIntroduceProperGoalTimings
-Re-introduces or better said, reverts an optimization made in 21w39a that broken many entity goaltimings. The optimization made many tasks slower, and others faster. It was not done correctly!  
+Re-introduces or better said, reverts an optimization made in 21w39a that broken many entity goal timings. The optimization made many tasks slower, and others faster. It was not done correctly!  
 Technically this was an optimization so enabling this rule will most likely come at a performance cost!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `REINTRODUCE`  
+## reIntroducePistonTranslocation
+Re-introduces Piston Translocation from 1.10  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
