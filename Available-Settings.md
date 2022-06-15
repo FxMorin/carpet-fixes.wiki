@@ -1581,6 +1581,12 @@ Fixes a donkey/llama/horse dupe that is possible by using a client-side mod
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `DUPE`  
+## chestBoatDupeFix
+Fixes MULTIPLE dupes using chest boats  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
 ## reIntroduceTargetBlockPermanentlyPowered
 Re-introduces target blocks being permanently powered when moved by pistons  
 Reverts [MC-173244](https://bugs.mojang.com/browse/MC-173244)  
@@ -1699,6 +1705,12 @@ Fixes: [MC-54711](https://bugs.mojang.com/browse/MC-54711)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
+## updateSuppressionCrashFix
+No longer fixes an actual crash, the crash is only possible if you use: `reIntroduceInstantBlockUpdates`  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `EXPERIMENTAL`  
 ## debugStackDepth
 Placing turtle eggs on a barrier block will make it output the current stack depth on shape updates  
 Checking a stack depth can be expensive, do not abuse!  
@@ -1757,6 +1769,36 @@ For obvious reasons, this rule is disabled when `reIntroduceVeryAggressiveSaving
 * Default value: `10000`  
 * Required options: `120000`, `60000`, `10000`, `1000`, `0`  
 * Categories: `ADVANCED`, `OPTIMIZATION`  
+## toggleOnlineMode
+Allows you to toggle onlineMode without needing to restart the server  
+* Type: `boolean`  
+* Default value: `true`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## togglePreventProxyConnections
+Allows you to toggle preventing proxy connections without needing to restart the server  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## togglePvpEnabled
+Allows you to toggle pvpEnabled without needing to restart the server  
+* Type: `boolean`  
+* Default value: `true`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## toggleFlightEnabled
+Allows you to toggle flightEnabled without needing to restart the server  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
+## toggleEnforceWhitelist
+Allows you to toggle enforcing the whitelist without needing to restart the server  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `ADVANCED`, `EXPERIMENTAL`  
 ## parityRandomBlockUpdates
 Makes block update order random  
 * Type: `boolean`  
@@ -1777,13 +1819,13 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `255`  
-Fixes: `223`  
+Rules: `262`  
+Fixes: `224`  
 Crash Fixes: `1`  
-Dupe Fixes: `14`  
+Dupe Fixes: `15`  
 ReIntroduced: `14`  
 Optimizations: `14`  
-Advanced Rules: `6`  
+Advanced Rules: `11`  
 Parity Fixes: `4`  
 Rules to be removed next big release: `0`
 
