@@ -1465,6 +1465,27 @@ Fixes end crystals not attempting to respawn the dragon when being pushed by a p
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
+## sitGoalAlwaysResettingFix
+Fixes the SitGoal continuously restarting if the owner is offline, instead of doing the checks normally  
+Currently does not change any vanilla mechanics. Although this bug might cause issues in other mods!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `MODDED`  
+## simulatedOutOfMemoryCrashFix
+Fixes crashes caused by `debugSimulatedOutOfMemory`  
+Should only be used if you know what you are doing!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `EXPERIMENTAL`  
+## someUpdatesDontCatchExceptionsFix
+Fixes crashes caused by block updates using the SixWayEntry update. Currently only useful for OOM!  
+When enabled, this might lower performance. Should only be used for testing!  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `EXPERIMENTAL`  
 ## optimizedPoweredRails
 Makes rails faster by removing most updates on themselves, duplicate updates, and doing rail search internally  
 This kind of prevents update suppression using a normal suppressor. It requires an angled suppressor to work!  
@@ -1511,6 +1532,7 @@ This was mostly made for the auto crafting table, since the performance boost is
 * Categories: `OPTIMIZATION`, `VANILLA`, `CLIENT`, `RECOMMENDED`  
 ## optimizedNeighborUpdater
 A memory efficient implementation of the new NeighborUpdater  
+Does not work with updateSuppressionBlock  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1583,6 +1605,12 @@ Fixes a donkey/llama/horse dupe that is possible by using a client-side mod
 * Categories: `BUGFIX`, `DUPE`  
 ## chestBoatDupeFix
 Fixes MULTIPLE dupes using chest boats  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `DUPE`  
+## lecternBlockDupeFix
+Fixes a lectern block dupe, it just dupes the lectern block  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1725,6 +1753,12 @@ The rule `reIntroduceInstantBlockUpdates` should be used for better traces!
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `DEBUG`  
+## debugSimulatedOutOfMemory
+A jigsaw block with a lightning rod ontop of itself will make it throw a real out of memory exception when receiving a block update  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `DEBUG`  
 ## maxChunksSavedPerAutoSave
 Allows you to change the max amount of chunks that can save per autosave  
 If your server has large lag spikes due to chunk saving, you can lower this number.  
@@ -1819,10 +1853,10 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `262`  
-Fixes: `224`  
+Rules: `267`  
+Fixes: `226`  
 Crash Fixes: `1`  
-Dupe Fixes: `15`  
+Dupe Fixes: `16`  
 ReIntroduced: `14`  
 Optimizations: `14`  
 Advanced Rules: `11`  
