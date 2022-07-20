@@ -1222,13 +1222,6 @@ Fixes: [MC-220519](https://bugs.mojang.com/browse/MC-220519)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## projectileGoalTargetsDeadEntitiesFix
-Fixes the projectileAttackGoal targetting dead entities  
-Fixes: [MC-165516](https://bugs.mojang.com/browse/MC-165516)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## inhabitedTimeFix
 Fixes InhabitedTime not always updating in some chunks  
 Fixes: [MC-127407](https://bugs.mojang.com/browse/MC-127407)  
@@ -1486,6 +1479,27 @@ When enabled, this might lower performance. Should only be used for testing!
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `EXPERIMENTAL`  
+## fallingBlocksCantReuseGatewaysFix
+Fixes falling blocks only being able to use end gateways once  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
+## villagersDontReleaseMemoryFix
+Fixes villagers not releasing there tickets & positional memories when changing dimension, causing them to attempt to pathfind to them causing insane lag  
+Fixes: [MC-248208](https://bugs.mojang.com/browse/MC-248208)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `CRASHFIX`, `RECOMMENDED`  
+## structuresIgnorePassengersFix
+Fixes structure blocks not being able to save entities with passengers  
+It will still usually fail since both entities have the same UUID, use the rule: `duplicateEntityUUIDFix` to get around this  
+Fixes: [MC-103452](https://bugs.mojang.com/browse/MC-103452)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
 ## optimizedPoweredRails
 Makes rails faster by removing most updates on themselves, duplicate updates, and doing rail search internally  
 This kind of prevents update suppression using a normal suppressor. It requires an angled suppressor to work!  
@@ -1853,9 +1867,9 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `267`  
-Fixes: `226`  
-Crash Fixes: `1`  
+Rules: `269`  
+Fixes: `228`  
+Crash Fixes: `2`  
 Dupe Fixes: `16`  
 ReIntroduced: `14`  
 Optimizations: `14`  
