@@ -1092,7 +1092,6 @@ Fixes: [MC-214344](https://bugs.mojang.com/browse/MC-214344)
 * Categories: `BUGFIX`  
 ## leashKnotNotUpdatingOnBreakFix
 Fixes leash not updating when mobs break there leashes  
-Fixes: [MC-16663](https://bugs.mojang.com/browse/MC-16663), [MC-96347](https://bugs.mojang.com/browse/MC-96347), and [MC-102214](https://bugs.mojang.com/browse/MC-102214)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1688,7 +1687,6 @@ This makes your hard drive work overtime, so people with slow drives might suffe
 * Categories: `REINTRODUCE`  
 ## reIntroduceVeryAggressiveSaving
 Re-introduces very aggressive saving by removing the chunk save cooldown that was added in 22w05a  
-For obvious reasons, this does not work when `reIntroduceOnlyAutoSaveSaving` is enabled  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1733,8 +1731,6 @@ Fixes: [MC-206922](https://bugs.mojang.com/browse/MC-206922)
 * Categories: `BUGFIX`  
 ## doubleRetraction
 Re-adds 1.8 double retraction to pistons  
-Gives pistons the ability to double retract without side effects  
-Fixes: [MC-88959](https://bugs.mojang.com/browse/MC-88959)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
