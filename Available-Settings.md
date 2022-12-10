@@ -86,13 +86,6 @@ Fixes: [MC-202654](https://bugs.mojang.com/browse/MC-202654)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `CLIENT`  
-## catsBreakLeadsDuringGiftFix
-Fixes cats sometimes breaking there leads after giving a gift  
-Fixes: [MC-202607](https://bugs.mojang.com/browse/MC-202607)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `RECOMMENDED`  
 ## petsBreakLeadsDuringReloadFix
 Fixes Leashed pets teleporting to the player when reloaded, breaking there leads  
 Fixes: [MC-173303](https://bugs.mojang.com/browse/MC-173303)  
@@ -490,13 +483,6 @@ Fixes: [MC-14800](https://bugs.mojang.com/browse/MC-14800)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## incorrectFallDamageFix
-Fixes incorrect fall distance calculations causing fall distance to build up over time with leads  
-Fixes: [MC-14167](https://bugs.mojang.com/browse/MC-14167)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## voidKillsLoyaltyTridentsFix
 Fixes the void killing loyalty tridents, even though they should come back to the player  
 Fixes: [MC-125755](https://bugs.mojang.com/browse/MC-125755)  
@@ -833,20 +819,6 @@ Fixes: [MC-249685](https://bugs.mojang.com/browse/MC-249685)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## merchantTradePacketExceptionFix
-Fixes an ArrayIndexOutOfBoundsException error within the merchant trade packet  
-Fixes: [MC-200000](https://bugs.mojang.com/browse/MC-200000)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## wrongPressurePlateHitboxFix
-Fixes the pressure plate hitbox not matching the model  
-Fixes: [MC-248753](https://bugs.mojang.com/browse/MC-248753)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## unableToModifyPlayerDataFix
 Fixes not being able to use /data on players  
 Fixes: [MC-122102](https://bugs.mojang.com/browse/MC-122102)  
@@ -875,13 +847,6 @@ Fixes: [MC-250048](https://bugs.mojang.com/browse/MC-250048)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## frogJumpsIgnoreTemptedFix
-Fixes frogs being able to jump while tempted. Only applies to new frog entities, restarting the server or unloading the entities will also work!  
-Fixes: [MC-249328](https://bugs.mojang.com/browse/MC-249328)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## powderSnowOnlySlowIfFeetInBlockFix
 Fixes powder snow only slowing down players when there feet are in the block  
 Fixes: [MC-205242](https://bugs.mojang.com/browse/MC-205242)  
@@ -899,13 +864,6 @@ Fixes: [MC-182497](https://bugs.mojang.com/browse/MC-182497)
 ## absorptionStaysWithoutHeartsFix
 Fixes absorption effect not going away even after the absorption hearts are gone  
 Fixes: [MC-202432](https://bugs.mojang.com/browse/MC-202432) & [MC-128682](https://bugs.mojang.com/browse/MC-128682)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## shulkersAreLowerInChestBoatFix
-Fixes shulkers in chests boats being lowered  
-Fixes: [MC-249463](https://bugs.mojang.com/browse/MC-249463)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -967,13 +925,6 @@ Fixes: [MC-206185](https://bugs.mojang.com/browse/MC-206185)
 ## witchAndCatSpawnMergedFix
 Fixes witches & cats spawning inside of each other, by shifting the cat over by another block  
 Fixes: [MC-163503](https://bugs.mojang.com/browse/MC-163503)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## deathTimeCorruptsMobsFix
-Fixes mobs with a deathTime higher then 19 causing entities to never die  
-Fixes: [MC-84873](https://bugs.mojang.com/browse/MC-84873)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1513,21 +1464,6 @@ Initial made for Lithium, although was not exactly vanilla behavior. This is a v
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `OPTIMIZATION`  
-## optimizedRounding
-Changes Math.round to a faster implementation. Although it does not give the exact same results  
-This does not affect many things and will most likely be unnoticeable. It is ~1.28x faster  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `OPTIMIZATION`, `CLIENT`  
-## optimizedHypot
-Changes MathHelper.hypot to a faster implementation. It gives nearly perfectly accurate results  
-Currently only effect chunks blending so will likely be unnoticeable. It is ~1.6x faster  
-recommended that you set this on permanently, and restart the server for best results  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `OPTIMIZATION`  
 ## optimizedBiomeAccess
 Optimized the getBiome call to be 25% - 75% faster  
 This is a fully vanilla optimization. This can optimize the client also, go check Blanket-client-tweaks for that  
@@ -1577,13 +1513,6 @@ Fixes: [MC-120507](https://bugs.mojang.com/browse/MC-120507)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `RECOMMENDED`, `DUPE`  
-## nbtDataDupeFix
-Fixes /data duping inventories when modifying entity data  
-Fixes: [MC-112826](https://bugs.mojang.com/browse/MC-112826) & [MC-191011](https://bugs.mojang.com/browse/MC-191011)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `RECOMMENDED`, `VANILLA`, `DUPE`  
 ## beeDupeFix
 Fixes bees duplicating while trying to load a beehive/beenest in unloaded chunks  
 Fixes: [MC-234471](https://bugs.mojang.com/browse/MC-234471)  
@@ -1606,18 +1535,6 @@ Fixes: [MC-59471](https://bugs.mojang.com/browse/MC-59471)
 * Categories: `BUGFIX`, `DUPE`  
 ## tripwireHookDupeFix
 Fixes a tripwire hook dupe using doors & trapdoors  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `DUPE`  
-## horseDupeFix
-Fixes a donkey/llama/horse dupe that is possible by using a client-side mod  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `DUPE`  
-## chestBoatDupeFix
-Fixes MULTIPLE dupes using chest boats  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1863,12 +1780,12 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `269`  
-Fixes: `228`  
+Rules: `257`  
+Fixes: `218`  
 Crash Fixes: `2`  
-Dupe Fixes: `16`  
+Dupe Fixes: `13`  
 ReIntroduced: `14`  
-Optimizations: `14`  
+Optimizations: `12`  
 Advanced Rules: `11`  
 Parity Fixes: `4`  
 Rules to be removed next big release: `0`
