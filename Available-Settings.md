@@ -624,13 +624,6 @@ Fixes: [MC-54606](https://bugs.mojang.com/browse/MC-54606)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## playerStepEventFix
-Fixes players sending the STEP event before the HIT_GROUND event  
-Fixes: [MC-247417](https://bugs.mojang.com/browse/MC-247417) & [MC-207393](https://bugs.mojang.com/browse/MC-207393)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## spawnEggOffsetEventFix
 Fixes spawn eggs having an offset game event when spawning an entity  
 Fixes: [MC-247643](https://bugs.mojang.com/browse/MC-247643)  
@@ -995,15 +988,8 @@ Fixes: [MC-90923](https://bugs.mojang.com/browse/MC-90923)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## boatsCreatedTooHighFix
-Fixes boats created from dispensers spawning more then half a block higher then the water  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## boatsStuckInDispensersFix
-Fixes boats getting created within the dispenser that created them  
-Fixes: [MC-1310](https://bugs.mojang.com/browse/MC-1310)  
+## boatTooFarFromDispenserFix
+Fixes boats getting created 1/16th of a block too far from the dispenser that created them  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1257,23 +1243,9 @@ Fixes: [MC-114761](https://bugs.mojang.com/browse/MC-114761)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## movableCoralFanFix
-Fixes coral being movable. Controversial fix - If you don't like it, don't use it xD  
-Fixes: [MC-133541](https://bugs.mojang.com/browse/MC-133541)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## obsidianPlatformDestroysBlocksFix
 Fixes the end obsidian platform breaking blocks above the platform every time you travel to the end  
 Fixes: [MC-902](https://bugs.mojang.com/browse/MC-902)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## grindstonesNotMovableFix
-Fixes grindstones not being movable  
-Fixes: [MC-140498](https://bugs.mojang.com/browse/MC-140498)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1775,8 +1747,8 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `256`  
-Fixes: `217`  
+Rules: `252`  
+Fixes: `213`  
 Crash Fixes: `2`  
 Dupe Fixes: `13`  
 ReIntroduced: `14`  
