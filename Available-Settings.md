@@ -108,6 +108,13 @@ Fixes: [MC-227008](https://bugs.mojang.com/browse/MC-227008)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `VANILLA`  
+## endermanDontTakeExplosionDamageFix
+Fixes the endermen not being able to take damage from wither and tnt explosions  
+Fixes: [MC-258561](https://bugs.mojang.com/browse/MC-258561)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`, `VANILLA`  
 ## railInvalidUpdateOnPushFix
 Fixes rails updating other rails before checking if they are in a valid location  
 Fixes: [MC-174864](https://bugs.mojang.com/browse/MC-174864)  
@@ -428,6 +435,13 @@ Fixes: [MC-230660](https://bugs.mojang.com/browse/MC-230660)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
+## spectatorAdvancementGrantingFix
+Fixes advancement criteria being granted to players in Spectator mode  
+Fixes: [MC-120083](https://bugs.mojang.com/browse/MC-120083)  
+* Type: `boolean`  
+* Default value: `false`  
+* Required options: `true`, `false`  
+* Categories: `BUGFIX`  
 ## instantFluidFlowingFix
 Fixes fluids being able to instantly flow!  
 Fixes: [MC-215636](https://bugs.mojang.com/browse/MC-215636)  
@@ -731,18 +745,6 @@ Should not be used in survival or for datapacks, since its slower than nbt
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`, `CREATIVE`  
-## stepAndDestroyBlockGoalUsesOriginFix
-Fixes the stepAndDestroyBlockGoal using the origin without first checking if its valid  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## hopperMinecartSlowerAtOriginFix
-Fixes hopper minecarts being 4x slower at [0,0,0]  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
 ## nonSolidBlocksBreakCactusIfPushedFix
 Fixes cactus breaking when moving a non-solid block next to them with a piston  
 Fixes: [MC-160095](https://bugs.mojang.com/browse/MC-160095)  
@@ -925,13 +927,6 @@ Fixes: [MC-206185](https://bugs.mojang.com/browse/MC-206185)
 ## witchAndCatSpawnMergedFix
 Fixes witches & cats spawning inside of each other, by shifting the cat over by another block  
 Fixes: [MC-163503](https://bugs.mojang.com/browse/MC-163503)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`  
-## jukeboxDiscItemOffsetOnBreakFix
-Fixes jukebox not spawning disc in the center of the block when broken  
-Fixes: [MC-166032](https://bugs.mojang.com/browse/MC-166032)  
 * Type: `boolean`  
 * Default value: `false`  
 * Required options: `true`, `false`  
@@ -1780,8 +1775,8 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `257`  
-Fixes: `218`  
+Rules: `256`  
+Fixes: `217`  
 Crash Fixes: `2`  
 Dupe Fixes: `13`  
 ReIntroduced: `14`  
