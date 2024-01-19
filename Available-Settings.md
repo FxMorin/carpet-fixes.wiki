@@ -186,13 +186,6 @@ Fixes: [MC-127321](https://bugs.mojang.com/browse/MC-127321)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## entityBlockCollisionUsingCenterFix
-Fixes multiple bugs related to effects happening only when the entity center is in the block instead of hitbox  
-Fixes: [MC-1133](https://bugs.mojang.com/browse/MC-1133)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `CLIENT`  
 ## witchHutsSpawnIncorrectCatFix
 Fixes incorrect cat types spawning inside swamp huts  
 Fixes: [MC-147659](https://bugs.mojang.com/browse/MC-147659)  
@@ -378,13 +371,6 @@ Fixes: [MC-199752](https://bugs.mojang.com/browse/MC-199752)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## transparentBlocksNegateEnchantingFix
-Fixes Transparent blocks placed between bookshelves and enchanting tables negating bonuses received  
-Fixes: [MC-2474](https://bugs.mojang.com/browse/MC-2474)  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `BUGFIX`, `RECOMMENDED`  
 ## chestUsablePastWorldBorderFix
 Fixes chests being accessible outside the world border by placing a chest near it  
 We do this by preventing chests from merging with other chests outside of the world border  
@@ -1417,14 +1403,6 @@ Fixes: [MC-103452](https://bugs.mojang.com/browse/MC-103452)
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `BUGFIX`  
-## optimizedPoweredRails
-Makes rails faster by removing most updates on themselves, duplicate updates, and doing rail search internally  
-This kind of prevents update suppression using a normal suppressor. It requires an angled suppressor to work!  
-This probably changes some rail behavior although so far does not seem to do so. Does change amount of block updates tho  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `OPTIMIZATION`  
 ## optimizedBiomeAccess
 Optimized the getBiome call to be 25% - 75% faster  
 This is a fully vanilla optimization. This can optimize the client also, go check Blanket-client-tweaks for that  
@@ -1581,12 +1559,6 @@ Re-introduces instant block updates which changed in 22w11a
 * Default value: `false`  
 * Required options: `true`, `false`  
 * Categories: `REINTRODUCE`  
-## reIntroduceReverseRailUpdateOrder
-Re-introduces reverse rail update order which only existed in 22w11a. Requires optimizedPoweredRails  
-* Type: `boolean`  
-* Default value: `false`  
-* Required options: `true`, `false`  
-* Categories: `REINTRODUCE`  
 ## reIntroduceProperGoalTimings
 Re-introduces or better said, reverts an optimization made in 21w39a that broken many entity goal timings. The optimization made many tasks slower, and others faster. It was not done correctly!  
 Technically this was an optimization so enabling this rule will most likely come at a performance cost!  
@@ -1668,27 +1640,6 @@ This is for the system which just attempt to save chunks every tick. Max chunks 
 * Default value: `20`  
 * Required options: `100`, `50`, `20`, `10`  
 * Categories: `ADVANCED`, `OPTIMIZATION`  
-## delayBetweenAutoSaves
-Allows you to change the delay between autosaves in ticks  
-Shortening this number will make your server save more often which will also spread the load on the server  
-* Type: `int`  
-* Default value: `6000`  
-* Required options: `12000`, `6000`, `3600`, `1200`  
-* Categories: `ADVANCED`, `OPTIMIZATION`  
-## maxTickLatency
-Allows you to change max tick delay before a task is cancelled  
-Lower value raises the task leniency. Basically lower number means higher chance of success  
-* Type: `int`  
-* Default value: `3`  
-* Required options: `12`, `6`, `3`, `1`  
-* Categories: `ADVANCED`, `EXPERIMENTAL`  
-## statusUpdateDelay
-Allows you to change how long the server player list wait before updating  
-delay is in nanoseconds. Default is 5 seconds (5000000000) [1m,10s,5s,1s]  
-* Type: `long`  
-* Default value: `5000000000`  
-* Required options: `60000000000`, `10000000000`, `5000000000`, `1000000000`  
-* Categories: `ADVANCED`  
 ## chunkSaveCooldownDelay
 Allows you to change the chunk save cooldown added in 22w05a  
 Set to 10s by default, this is the delay between chunks aggressively saving  
@@ -1748,13 +1699,13 @@ Relates to [MC-64394](https://bugs.mojang.com/browse/MC-64394) which marked as W
 * Required options: `true`, `false`  
 * Categories: `PARITY`  
 # Stats
-Rules: `252`  
-Fixes: `213`  
+Rules: `245`  
+Fixes: `211`  
 Crash Fixes: `2`  
 Dupe Fixes: `13`  
-ReIntroduced: `15`  
-Optimizations: `11`  
-Advanced Rules: `11`  
+ReIntroduced: `14`  
+Optimizations: `9`  
+Advanced Rules: `8`  
 Parity Fixes: `4`  
 Rules to be removed next big release: `0`
 
